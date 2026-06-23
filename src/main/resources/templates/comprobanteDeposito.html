@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprobante de Pago</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .factura {
+            background: white;
+            padding: 30px;
+            width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .seccion {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #2c3e50;
+        }
+        .seccion p { margin: 6px 0; font-size: 14px; }
+        .seccion b { color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #2c3e50; color: white; padding: 10px; text-align: left; }
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        .total-row td { font-weight: bold; color: #2c3e50; background: #eaf0fb; }
+        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #999; }
+        .btn-imprimir {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 30px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        @media print { .btn-imprimir { display: none; } }
+    </style>
+</head>
+<body>
+<div class="factura">
+    <div class="header">
+        <h2>BOLETA BI</h2>
+        <p>Recibo de ingresos varios</p>
+    </div>
+
+    <div class="seccion">
+        <p><b>ID Transacción:</b> <span th:text="${deposito.id}"></span></p>
+        <p><b>Fecha:</b> <span th:text="${deposito.fecha}"></span></p>
+        <p><b>Tipo:</b> <span th:text="${deposito.tipos}"></span></p>
+        <p><b>Mensaje:</b> <span th:text="${deposito.mensaje}"></span></p>
+        <p><b>Cuenta:</b> <span th:text="${deposito.cuenta.numeroCuenta}"></span></p>
+        <p><b>Cliente:</b> <span th:text="${deposito.cuenta.cliente.nombreCliente}"></span></p>
+    </div>
+
+    <table>
+        <tr>
+            <th>Tipo</th>
+            <th>Mensaje</th>
+            <th>Monto</th>
+        </tr>
+        <tr>
+            <td th:text="${deposito.tipos}"></td>
+            <td th:text="${deposito.mensaje}"></td>
+            <td th:text="'Q ' + ${#numbers.formatDecimal(deposito.monto, 1, 2)}"></td>
+        </tr>
+        <tr class="total-row">
+            <td colspan="2">TOTAL</td>
+            <td th:text="'Q ' + ${#numbers.formatDecimal(deposito.monto, 1, 2)}"></td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
